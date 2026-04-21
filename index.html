@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Exmoor | Roofing, Construction & Maintenance</title>
+  <!-- Google Fonts + Font Awesome 6 -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #ffffff;
+      color: #1e293b;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* Color Palette - Strong & Trustworthy */
+    :root {
+      --primary: #1e3a5f;
+      --primary-dark: #0f2a44;
+      --secondary: #b87c4e;
+      --secondary-dark: #9e623a;
+      --accent: #d4af37;
+      --gray-50: #f8fafc;
+      --gray-100: #f1f5f9;
+      --gray-200: #e2e8f0;
+      --gray-600: #475569;
+      --gray-800: #1e293b;
+      --white: #ffffff;
+      --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+      --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.07), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+      --radius: 1rem;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s;
+    }
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 0;
+    }
+    .logo h1 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, var(--primary) 0%, #2c5282 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .logo span {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--secondary);
+      letter-spacing: 1px;
+      display: block;
+      line-height: 1.2;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: var(--gray-800);
+      transition: 0.2s;
+      font-size: 0.95rem;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--secondary);
+    }
+    .btn-outline {
+      border: 2px solid var(--primary);
+      background: transparent;
+      padding: 0.5rem 1.25rem;
+      border-radius: 2rem;
+      font-weight: 700;
+      color: var(--primary);
+      transition: 0.2s;
+    }
+    .btn-outline:hover {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+    .menu-toggle {
+      display: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: var(--primary);
+    }
+
+    /* Buttons */
+    .btn-primary {
+      display: inline-block;
+      background: var(--secondary);
+      color: white;
+      font-weight: 700;
+      padding: 0.8rem 2rem;
+      border-radius: 2.5rem;
+      text-decoration: none;
+      transition: 0.2s;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(184, 124, 78, 0.3);
+    }
+    .btn-primary:hover {
+      background: var(--secondary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 20px rgba(184, 124, 78, 0.25);
+    }
+    .btn-secondary {
+      display: inline-block;
+      background: transparent;
+      border: 2px solid white;
+      color: white;
+      font-weight: 700;
+      padding: 0.75rem 1.8rem;
+      border-radius: 2.5rem;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+    .btn-secondary:hover {
+      background: white;
+      color: var(--primary);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(115deg, #102b3f 0%, #1a3f5c 100%);
+      color: white;
+      padding: 5rem 0 6rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -30%;
+      right: -10%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(184,124,78,0.15) 0%, rgba(30,58,95,0) 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero-grid {
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+    .hero-content {
+      flex: 1;
+    }
+    .hero-content .badge {
+      background: rgba(255,255,255,0.12);
+      display: inline-block;
+      padding: 0.3rem 1rem;
+      border-radius: 2rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      backdrop-filter: blur(4px);
+    }
+    .hero-content h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+      letter-spacing: -0.02em;
+    }
+    .hero-content h1 span {
+      color: var(--secondary);
+    }
+    .hero-content p {
+      font-size: 1.15rem;
+      opacity: 0.9;
+      margin-bottom: 2rem;
+      max-width: 90%;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .hero-stats {
+      flex: 0.8;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(10px);
+      padding: 1.8rem;
+      border-radius: 2rem;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .stat-item h3 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--secondary);
+    }
+    .stat-item p {
+      font-size: 0.85rem;
+      opacity: 0.8;
+    }
+
+    /* Section Header */
+    section {
+      padding: 5rem 0;
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .section-header h2 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 0.75rem;
+    }
+    .section-header p {
+      color: var(--gray-600);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .underline-accent {
+      width: 70px;
+      height: 4px;
+      background: var(--secondary);
+      margin: 1rem auto 0;
+      border-radius: 4px;
+    }
+
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+    .service-card {
+      background: var(--white);
+      padding: 2rem 1.5rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      text-align: center;
+      transition: all 0.25s;
+      border: 1px solid var(--gray-200);
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--secondary);
+    }
+    .service-icon {
+      font-size: 2.5rem;
+      color: var(--secondary);
+      margin-bottom: 1rem;
+    }
+    .service-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.6rem;
+    }
+    .service-card p {
+      color: var(--gray-600);
+    }
+
+    /* Project Gallery */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+    .project-card {
+      background: white;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: 0.3s;
+    }
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+    .project-img {
+      height: 220px;
+      background-size: cover;
+      background-position: center;
+    }
+    .project-info {
+      padding: 1.2rem;
+    }
+    .project-info h4 {
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .about-content h3 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: var(--primary);
+    }
+    .about-list {
+      list-style: none;
+      margin: 1.5rem 0;
+    }
+    .about-list li {
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+    .about-list i {
+      color: var(--secondary);
+      font-size: 1.2rem;
+    }
+    .about-image img {
+      width: 100%;
+      border-radius: 1.5rem;
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* Testimonials */
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    .testimonial-card {
+      background: var(--gray-50);
+      padding: 2rem;
+      border-radius: var(--radius);
+      border-left: 5px solid var(--secondary);
+      box-shadow: var(--shadow-sm);
+    }
+    .testimonial-text {
+      font-style: italic;
+      margin-bottom: 1.2rem;
+      color: var(--gray-600);
+    }
+    .client-info {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .client-info i {
+      font-size: 2rem;
+      color: var(--secondary);
+    }
+    .stars {
+      color: var(--accent);
+      margin-top: 0.6rem;
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+    }
+    .contact-item i {
+      width: 42px;
+      height: 42px;
+      background: var(--gray-100);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      color: var(--secondary);
+      font-size: 1.2rem;
+    }
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      border: 1px solid var(--gray-200);
+      border-radius: 1rem;
+      font-family: inherit;
+      transition: 0.2s;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 3px rgba(184,124,78,0.2);
+    }
+    button[type="submit"] {
+      width: 100%;
+      background: var(--primary);
+      color: white;
+      border: none;
+      font-weight: 700;
+      padding: 0.9rem;
+      border-radius: 2rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    button[type="submit"]:hover {
+      background: var(--primary-dark);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary-dark);
+      color: #cbd5e1;
+      padding: 3rem 0 1.5rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+    .footer-brand h3 {
+      color: white;
+      font-size: 1.6rem;
+      margin-bottom: 0.5rem;
+    }
+    .footer-links ul {
+      list-style: none;
+    }
+    .footer-links li {
+      margin-bottom: 0.6rem;
+    }
+    .footer-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+    .footer-links a:hover {
+      color: var(--secondary);
+    }
+    .social-icons {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .social-icons a {
+      background: rgba(255,255,255,0.1);
+      width: 36px;
+      height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      color: white;
+      transition: 0.2s;
+    }
+    .social-icons a:hover {
+      background: var(--secondary);
+      transform: translateY(-3px);
+    }
+    .copyright {
+      text-align: center;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      font-size: 0.85rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 850px) {
+      .menu-toggle {
+        display: block;
+      }
+      .nav-links {
+        position: fixed;
+        top: 70px;
+        left: -100%;
+        flex-direction: column;
+        background: white;
+        width: 75%;
+        height: calc(100vh - 70px);
+        box-shadow: var(--shadow-lg);
+        padding: 2rem;
+        gap: 1.8rem;
+        transition: 0.3s;
+        z-index: 99;
+        align-items: flex-start;
+      }
+      .nav-links.active {
+        left: 0;
+      }
+      .hero-grid {
+        flex-direction: column;
+      }
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+      .hero-stats {
+        width: 100%;
+      }
+      .about-grid, .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .section-header h2 {
+        font-size: 1.9rem;
+      }
+    }
+    @media (max-width: 480px) {
+      .hero-content h1 {
+        font-size: 2rem;
+      }
+      .stat-item h3 {
+        font-size: 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="container nav-container">
+    <div class="logo">
+      <h1>EXMOOR <span>ROOFING • CONSTRUCTION • MAINTENANCE</span></h1>
+    </div>
+    <div class="menu-toggle" id="mobile-menu">
+      <i class="fas fa-bars"></i>
+    </div>
+    <div class="nav-links" id="nav-links">
+      <a href="#home">Beranda</a>
+      <a href="#services">Layanan</a>
+      <a href="#projects">Proyek</a>
+      <a href="#about">Tentang</a>
+      <a href="#contact">Kontak</a>
+      <a href="#contact" class="btn-outline">Estimasi Gratis <i class="fas fa-calculator"></i></a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="home" class="hero">
+  <div class="container hero-grid">
+    <div class="hero-content">
+      <div class="badge"><i class="fas fa-hard-hat"></i>  Ahli Atap & Konstruksi Sejak 2005</div>
+      <h1>Atap Kuat, <span>Bangunan Kokoh</span>, Perawatan Andal</h1>
+      <p>Exmoor memberikan solusi lengkap untuk roofing, konstruksi, dan perawatan properti. Didukung tenaga ahli dan material berkualitas.</p>
+      <div class="hero-buttons">
+        <a href="#services" class="btn-primary">Lihat Layanan <i class="fas fa-chevron-right"></i></a>
+        <a href="#contact" class="btn-secondary">Hubungi Kami</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <h3>500+</h3>
+        <p>Proyek Selesai</p>
+      </div>
+      <div class="stat-item">
+        <h3>98%</h3>
+        <p>Klien Puas</p>
+      </div>
+      <div class="stat-item">
+        <h3>24/7</h3>
+        <p>Layanan Darurat</p>
+      </div>
+      <div class="stat-item">
+        <h3>15th</h3>
+        <p>Pengalaman</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Layanan -->
+<section id="services">
+  <div class="container">
+    <div class="section-header">
+      <h2>Layanan Profesional Kami</h2>
+      <p>Dari atap hingga fondasi, kami hadir untuk menjaga properti Anda</p>
+      <div class="underline-accent"></div>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-home"></i></div>
+        <h3>Roofing Specialists</h3>
+        <p>Pemasangan, perbaikan, dan penggantian atap metal, genteng, aspal, serta waterproofing.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-drafting-compass"></i></div>
+        <h3>Konstruksi Baru</h3>
+        <p>Bangunan residensial, komersial, dan industri dengan standar tinggi & tepat waktu.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-wrench"></i></div>
+        <h3>Maintenance & Renovasi</h3>
+        <p>Perawatan berkala, renovasi interior/eksterior, serta perbaikan struktur.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-tint"></i></div>
+        <h3>Waterproofing & Insulasi</h3>
+        <p>Anti bocor, isolasi termal, dan perlindungan cuaca ekstrem.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Proyek Unggulan -->
+<section id="projects" style="background: var(--gray-50);">
+  <div class="container">
+    <div class="section-header">
+      <h2>Proyek Terbaru</h2>
+      <p>Beberapa hasil pekerjaan yang telah kami selesaikan dengan kepuasan klien</p>
+      <div class="underline-accent"></div>
+    </div>
+    <div class="project-grid">
+      <div class="project-card">
+        <div class="project-img" style="background-image: url('https://picsum.photos/id/10/400/300');"></div>
+        <div class="project-info">
+          <h4>Atap Villa Citra Raya</h4>
+          <p>Pemasangan atap metal berinsulasi untuk villa modern.</p>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-img" style="background-image: url('https://picsum.photos/id/12/400/300');"></div>
+        <div class="project-info">
+          <h4>Renovasi Kantor Pusat</h4>
+          <p>Perbaikan atap bocor & waterproofing area seluas 1200m².</p>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-img" style="background-image: url('https://picsum.photos/id/29/400/300');"></div>
+        <div class="project-info">
+          <h4>Konstruksi Ruko 3 Lantai</h4>
+          <p>Dari fondasi hingga finishing, selesai dalam 4 bulan.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Tentang Kami -->
+<section id="about">
+  <div class="container about-grid">
+    <div class="about-content">
+      <h3>Exmoor: Mitra Terpercaya Anda</h3>
+      <p>Exmoor Roofing, Construction and Maintenance berdiri dengan visi memberikan layanan konstruksi yang jujur, transparan, dan berkualitas. Kami mengutamakan keselamatan, ketepatan waktu, dan hasil akhir yang memuaskan.</p>
+      <ul class="about-list">
+        <li><i class="fas fa-check-circle"></i> Tenaga kerja bersertifikat & berpengalaman</li>
+        <li><i class="fas fa-check-circle"></i> Material berstandar SNI & garansi pekerjaan</li>
+        <li><i class="fas fa-check-circle"></i> Layanan darurat 24/7 untuk atap bocor</li>
+        <li><i class="fas fa-check-circle"></i> Konsultasi & estimasi biaya gratis</li>
+      </ul>
+      <a href="#contact" class="btn-primary" style="background: var(--primary);">Diskusikan Proyek Anda →</a>
+    </div>
+    <div class="about-image">
+      <img src="https://picsum.photos/id/106/600/500" alt="Tim Exmoor bekerja">
+    </div>
+  </div>
+</section>
+
+<!-- Testimoni -->
+<section style="background: var(--gray-50);">
+  <div class="container">
+    <div class="section-header">
+      <h2>Apa Kata Klien</h2>
+      <p>Kepercayaan klien adalah bukti kualitas Exmoor</p>
+      <div class="underline-accent"></div>
+    </div>
+    <div class="testimonial-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-text">
+          <i class="fas fa-quote-left" style="color: var(--secondary); opacity:0.5;"></i>
+          <p>Exmoor mengganti atap rumah saya dengan sangat profesional. Hasil rapi, tidak bocor, dan harga transparan. Rekomendasi!</p>
+        </div>
+        <div class="client-info">
+          <i class="fas fa-user-circle"></i>
+          <div><h4>Budi Santoso</h4><small>Pemilik Rumah</small></div>
+        </div>
+        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-text">
+          <i class="fas fa-quote-left" style="color: var(--secondary); opacity:0.5;"></i>
+          <p>Tim konstruksi Exmoor sangat komunikatif dan tepat jadwal. Proyek ruko kami selesai lebih cepat dari target.</p>
+        </div>
+        <div class="client-info">
+          <i class="fas fa-user-circle"></i>
+          <div><h4>Dewi Lestari</h4><small>Pengembang Properti</small></div>
+        </div>
+        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-text">
+          <i class="fas fa-quote-left" style="color: var(--secondary); opacity:0.5;"></i>
+          <p>Pelayanan maintenance rutin untuk gedung kantor kami sangat memuaskan. Cepat tanggap dan harga bersaing.</p>
+        </div>
+        <div class="client-info">
+          <i class="fas fa-user-circle"></i>
+          <div><h4>Andi Wijaya</h4><small>Facility Manager</small></div>
+        </div>
+        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Kontak -->
+<section id="contact">
+  <div class="container contact-grid">
+    <div class="contact-info">
+      <h3>Hubungi Kami</h3>
+      <p>Butuh perbaikan atap darurat? Konsultasi proyek konstruksi? Tim Exmoor siap membantu 24/7.</p>
+      <div class="contact-details">
+        <div class="contact-item"><i class="fas fa-map-marker-alt"></i> <span>Jl. Industri Raya No. 45, Kawasan Bisnis Cibitung, Bekasi 17520</span></div>
+        <div class="contact-item"><i class="fas fa-phone-alt"></i> <span>+62 21 8890 2233</span></div>
+        <div class="contact-item"><i class="fas fa-envelope"></i> <span>info@exmoor.co.id</span></div>
+        <div class="contact-item"><i class="fas fa-clock"></i> <span>Senin - Sabtu: 08.00 - 17.00 (Darurat 24 jam)</span></div>
+      </div>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="contact-form">
+      <h3>Minta Penawaran</h3>
+      <form id="contactForm">
+        <div class="form-group"><input type="text" placeholder="Nama Lengkap" required></div>
+        <div class="form-group"><input type="email" placeholder="Email" required></div>
+        <div class="form-group"><input type="tel" placeholder="Nomor Telepon"></div>
+        <div class="form-group"><textarea rows="3" placeholder="Jelaskan kebutuhan Anda (jenis layanan, luas area, dll)..."></textarea></div>
+        <button type="submit">Kirim Permintaan <i class="fas fa-paper-plane"></i></button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>EXMOOR</h3>
+        <p>Roofing, Construction & Maintenance. Membangun kepercayaan, merawat properti Anda.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Layanan</h4>
+        <ul>
+          <li><a href="#">Roofing</a></li>
+          <li><a href="#">Konstruksi Baru</a></li>
+          <li><a href="#">Maintenance</a></li>
+          <li><a href="#">Waterproofing</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Perusahaan</h4>
+        <ul>
+          <li><a href="#about">Tentang Kami</a></li>
+          <li><a href="#">Karir</a></li>
+          <li><a href="#">Sertifikasi</a></li>
+          <li><a href="#">Kebijakan Privasi</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Kontak Darurat</h4>
+        <ul>
+          <li><i class="fas fa-phone-alt"></i> +62 812 8888 1234</li>
+          <li><i class="fas fa-envelope"></i> emergency@exmoor.co.id</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      <p>&copy; 2026 EXMOOR ROOFING, CONSTRUCTION AND MAINTENANCE. All rights reserved. Solusi bangunan terpercaya.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile Menu Toggle
+  const menuBtn = document.getElementById('mobile-menu');
+  const navMenu = document.getElementById('nav-links');
+  menuBtn.addEventListener('click', () => {
+    navMenu.classList.toggle('active');
+  });
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      navMenu.classList.remove('active');
+    });
+  });
+
+  // Smooth Scroll
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // Form submission alert
+  const contactForm = document.getElementById('contactForm');
+  if (contactForm) {
+    contactForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Terima kasih! Tim EXMOOR akan segera menghubungi Anda untuk memberikan estimasi gratis.');
+      contactForm.reset();
+    });
+  }
+</script>
+</body>
+</html>
